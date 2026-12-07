@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawCare Hub 🐾</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#263238;background:#fffdf9;line-height:1.6}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 2px 15px #0001}
+.logo{font-size:24px;font-weight:800;cursor:pointer}
+.logo span,span,b{color:#e8784b}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:#555;font-size:14px;font-weight:600;cursor:pointer}
+nav a:hover,nav a.active{color:#e8784b}
+
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:580px;padding:75px 9%;display:flex;align-items:center;justify-content:space-between;gap:50px;background:linear-gradient(120deg,#fff4e9,#fffdf9)}
+.hero>div:first-child{max-width:620px}
+.tag{letter-spacing:2px;color:#e8784b;font-size:12px;font-weight:800;margin-bottom:10px}
+
+h1{font-size:clamp(44px,6vw,76px);line-height:1.05;margin-bottom:22px}
+h2{font-size:38px}
+button{border:0;background:#e8784b;color:white;padding:14px 25px;border-radius:30px;font-weight:bold;cursor:pointer}
+.hero-card{background:white;border-radius:35px;padding:45px;text-align:center;width:330px;box-shadow:0 20px 50px #0002}
+.pet{font-size:120px}
+.hero-card p,.pagehero p:last-child,.card p,.petcard p,.product p,.tips p,.two p,.contactbox p{color:#687176}
+.section{padding:75px 9%}
+.title{text-align:center;margin-bottom:38px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card,.petcard,.product{background:#fff;border:1px solid #eee8df;border-radius:24px;padding:28px;transition:.25s;cursor:pointer;font-size:42px}
+.card:hover,.petcard:hover,.product:hover{transform:translateY(-7px);box-shadow:0 18px 35px #0002}
+.card h3,.petcard h3,.product h3{font-size:20px;margin:8px 0}
+.card p,.petcard p,.product p{font-size:14px}
+.pagehero{padding:90px 9%;background:linear-gradient(120deg,#fff4e9,#fffdf9)}
+.two,.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}
+.two p{margin:14px 0}
+.aboutbox,.contactbox{background:#fff1e7;padding:45px;border-radius:30px;text-align:center;font-size:75px}
+.aboutbox h3,.contactbox h2{font-size:25px}
+.aboutbox p,.contactbox p{font-size:14px;margin-top:12px}
+.petcard b{display:block;font-size:13px;margin-top:16px}
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tips>div{padding:30px;background:#fff;border:1px solid #eee8df;border-radius:22px}
+.tips h3{margin:8px 0;font-size:20px}
+.tips p{font-size:14px}
+.product button{margin-top:18px;background:#263238;padding:10px 18px}
+.product{font-size:18px;overflow:hidden}
+.petcard{font-size:18px;overflow:hidden}
+.petcard img,.product img{width:100%;height:150px;object-fit:cover;border-radius:15px;margin-bottom:15px;display:block}
+.petcard .carelist{margin-top:12px;padding-left:18px;text-align:left;font-size:13px;color:#687176;line-height:1.65}
+.petcard .carelist li{margin-bottom:4px}
+.product .product-note{font-size:13px;color:#687176;min-height:42px}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+form{display:flex;flex-direction:column;gap:15px}
+input,textarea,select{font:14px Arial;border:1px solid #e4ded5;border-radius:14px;padding:14px 16px;background:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#e8784b}
+#msg{color:#e8784b;font-weight:bold}
+footer{padding:28px 9%;background:#263238;color:#fff;display:flex;justify-content:space-between}
+
+:root{--bg:#fffdf9;--surface:#fff;--ink:#263238;--muted:#687176;--soft:#fff1e7;--line:#eee8df}
+body.dark{--bg:#171b1e;--surface:#22292e;--ink:#f3f3f3;--muted:#c0c7ca;--soft:#302a27;--line:#3b444a}
+body{background:var(--bg);color:var(--ink)}
+header,.card,.petcard,.product,.tips>div,.hero-card{background:var(--surface);color:var(--ink)}
+input,textarea,select{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.header-actions{display:flex;gap:8px}
+.utility-btn{background:var(--soft);color:var(--ink);padding:10px 14px}
+.menu-btn{display:none}
+.petcard img,.product img,.gallery img,.slide img{width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.search-wrap{max-width:600px;margin:0 auto 25px}
+.search-wrap input{width:100%}
+.slider{max-width:700px;margin:0 auto 35px;overflow:hidden;border-radius:22px}
+.slide{display:none;position:relative}
+.slide.active{display:block}
+.slide img{height:700px;margin:0;border-radius:0}
+.slide-caption{position:absolute;bottom:0;padding:22px;color:white;font-size:25px;background:linear-gradient(transparent,#000b);width:100%}
+.slider-controls{text-align:center; padding:12px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.gallery img{cursor:zoom-in;height:550px}
+.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:99;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90%;max-height:85%;object-fit:contain}
+.lightbox button{position:absolute;right:20px;top:20px}
+.form-card{max-width:580px;margin:auto;padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+.form-card form{display:flex;flex-direction:column;gap:13px}
+.form-card input{padding:14px;border-radius:12px}
+.form-msg{color:#e8784b;font-weight:bold;min-height:22px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:18px}
+
+@media(max-width:900px){
+.product-grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:10px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.hero,.two,.contact{display:grid;grid-template-columns:1fr;text-align:center}
+.hero-card{width:100%}
+.tips{grid-template-columns:1fr}
+.menu-btn{display:inline-block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);padding:18px 7%;flex-direction:column;align-items:flex-start;box-shadow:0 8px 15px #0002}
+nav.open{display:flex}
+.gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.product-grid{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr}
+.slide img{height:240px}
+header{height:auto;padding:18px 5%;gap:15px;align-items:flex-start}
+nav{flex-wrap:wrap;justify-content:flex-end}
+.hero,.section,.pagehero{padding:50px 6%}
+.cards{grid-template-columns:1fr}
+footer{padding:25px 6%;flex-direction:column;gap:8px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo" onclick="go('home')">🐾 PawCare <span>Hub</span></div>
+<nav id="mainNav">
+<a id="nav-home" onclick="go('home')">Home</a>
+<a id="nav-about" onclick="go('about')">About</a>
+<a id="nav-categories" onclick="go('categories')">Pet Categories</a>
+<a id="nav-care" onclick="go('care')">Care Tips</a>
+<a id="nav-products" onclick="go('products')">Products</a>
+<a id="nav-gallery" onclick="go('gallery')">Gallery</a>
+<a id="nav-contact" onclick="go('contact')">Contact</a>
+<a id="nav-login" onclick="go('login')">Login / Register</a>
+</nav>
+<div class="header-actions">
+<button class="utility-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+<button class="utility-btn menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+</header>
+
+<div id="app"></div>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)this.classList.remove('open')">
+<button onclick="document.getElementById('lightbox').classList.remove('open')">Close ✕</button>
+<img id="lightboxImg" alt="Large pet preview">
+</div>
+
+<footer>
+<b>🐾 PawCare Hub</b>
+<span>Made with love for every pet.</span>
+</footer>
+
+<script>
+const pages={
+
+home:`<section class="page active">
+<div class="hero">
+<div>
+<p class="tag">LOVE • CARE • COMPANIONSHIP</p>
+<h1>Happy Pets,<br><span>Happy Hearts.</span></h1>
+<p>Everything you need to give your furry friends a healthy, safe and happy life.</p>
+<button onclick="go('categories')">Explore Pets →</button>
+</div>
+<div class="hero-card">
+<div class="pet">🐶</div>
+<h3>Your Pet Deserves the Best</h3>
+<p>Simple ways to care for your best friend every day.</p>
+</div>
+</div>
+<div class="section">
+<div class="title">
+<p class="tag">WHAT WE OFFER</p>
+<h2>Complete Pet Care</h2>
+</div>
+<div class="cards">
+<div class="card" onclick="go('care')">🥗<h3>Nutrition</h3><p>Food and nutrition guidance.</p></div>
+<div class="card" onclick="go('care')">🧼<h3>Grooming</h3><p>Keep your pet clean and comfortable.</p></div>
+<div class="card" onclick="go('care')">❤️<h3>Wellness</h3><p>Healthy habits for everyday life.</p></div>
+<div class="card" onclick="go('products')">🎾<h3>Pet Essentials</h3><p>Useful products for pets.</p></div>
+</div>
+</div>
+</section>`,
+
+about:`<section class="page">
+<div class="pagehero">
+<p class="tag">ABOUT PAWCARE HUB</p>
+<h1>We care about<br><span>their happiness.</span></h1>
+<p>PawCare Hub is a friendly pet-care website created to help pet parents learn, explore and care better.</p>
+</div>
+<div class="section two">
+<div>
+<p class="tag">OUR MISSION</p>
+<h2>Making pet care simple.</h2>
+<p>Pets are family. Our goal is to provide easy-to-understand information about nutrition, grooming, exercise, wellness and everyday pet needs.</p>
+<p>Whether you are a new pet parent or already have experience, PawCare Hub gives you a simple place to start.</p>
+</div>
+<div class="aboutbox">🐾
+<h3>Care with kindness</h3>
+<p>Healthy routines, patience and lots of love can make every pet feel safe and cared for.</p>
+</div>
+</div>
+</section>`,
+
+categories:`<section class="page">
+<div class="pagehero">
+<p class="tag">MEET OUR FRIENDS</p>
+<h1>Pet <span>Categories</span></h1>
+<p>Explore each pet and its basic care tips.</p>
+</div>
+<div class="section">
+<input class="siteSearch" oninput="searchItems(this.value)" placeholder="Search pets and categories..." style="margin-bottom:25px">
+<div class="cards">
+
+<div class="petcard">
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=900" alt="Dog care">
+<h3>🐶 Dogs</h3><p>Daily care for happy and healthy dogs.</p>
+<ul class="carelist">
+<li>Balanced food and fresh water</li>
+<li>Daily walks and safe exercise</li>
+<li>Regular grooming and brushing</li>
+<li>Routine veterinary check-ups</li>
+</ul>
+</div>
+
+<div class="petcard">
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=900" alt="Cat care">
+<h3>🐱 Cats</h3><p>Simple routines for comfortable cats.</p>
+<ul class="carelist">
+<li>Age-appropriate food and water</li>
+<li>Clean litter box every day</li>
+<li>Playtime and mental stimulation</li>
+<li>Regular grooming and health checks</li>
+</ul>
+</div>
+
+<div class="petcard">
+<img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=900" alt="Rabbit care">
+<h3>🐰 Rabbits</h3><p>Gentle care for small companions.</p>
+<ul class="carelist">
+<li>Unlimited hay and suitable food</li>
+<li>Clean, spacious and safe housing</li>
+<li>Daily movement and enrichment</li>
+<li>Gentle handling and regular checks</li>
+</ul>
+</div>
+
+<div class="petcard">
+<img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=900" alt="Bird care">
+<h3>🐦 Birds</h3><p>Healthy surroundings and enrichment.</p>
+<ul class="carelist">
+<li>Fresh water and suitable diet</li>
+<li>Clean cage and safe perches</li>
+<li>Toys and daily interaction</li>
+<li>Watch for changes in behaviour</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>`,
+
+care:`<section class="page">
+<div class="pagehero">
+<p class="tag">PET CARE GUIDE</p>
+<h1>Everyday <span>Care Tips</span></h1>
+<p>Simple habits that can support your pet's comfort and wellbeing.</p>
+</div>
+<div class="section">
+<div class="tips">
+<div><b>🥗 01</b><h3>Balanced Nutrition</h3><p>Choose food appropriate for your pet's species, age and needs. Keep fresh water available.</p></div>
+<div><b>🧼 02</b><h3>Regular Grooming</h3><p>Brush coats as needed and maintain suitable nail, ear and dental care.</p></div>
+<div><b>🏃 03</b><h3>Daily Activity</h3><p>Give pets safe opportunities for movement and play.</p></div>
+<div><b>🩺 04</b><h3>Health Checks</h3><p>Keep routine veterinary visits and vaccinations up to date.</p></div>
+<div><b>❤️ 05</b><h3>Love & Attention</h3><p>Positive interaction and patience help pets feel secure.</p></div>
+<div><b>🏠 06</b><h3>Safe Home</h3><p>Keep harmful foods, chemicals and medicines away from pets.</p></div>
+</div>
+</div>
+</section>`,
+
+products:`<section class="page">
+<div class="pagehero">
+<p class="tag">PET ESSENTIALS</p>
+<h1>Useful <span>Pet Products</span></h1>
+<p>Real product images are shown here as examples of common pet essentials.</p>
+</div>
+<div class="section">
+<input class="siteSearch" oninput="searchItems(this.value)" placeholder="Search products..." style="margin-bottom:25px">
+<div class="product-grid">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1573682127988-f67136e7f12a?q=80&w=874&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pet bed">
+<h3>Cozy Pet Bed</h3>
+<p class="product-note">A comfortable resting space for dogs and cats.</p>
+<button onclick="detail('Cozy Pet Bed')">View Details</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1734654901149-02a9a5f7993b?q=80&w=881&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pet food bowl">
+<h3>Food Bowl</h3>
+<p class="product-note">A simple bowl for food and fresh water.</p>
+<button onclick="detail('Food Bowl')">View Details</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pet toy" onerror="this.src='https://images.unsplash.com/photo-1552053831-71594a27632d?w=900'">
+<h3>Play Toy</h3>
+<p class="product-note">A toy for playtime, movement and enrichment.</p>
+<button onclick="detail('Play Toy')">View Details</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1631511231050-24f8dba10537?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pet grooming kit">
+<h3>Grooming Kit</h3>
+<p class="product-note">Brushes and tools for basic grooming routines.</p>
+<button onclick="detail('Grooming Kit')">View Details</button>
+</div>
+
+</div>
+</div>
+</section>`,
+
+contact:`<section class="page">
+<div class="pagehero">
+<p class="tag">GET IN TOUCH</p>
+<h1>Let's talk about <span>pets.</span></h1>
+<p>Have a question or suggestion? Send us a message.</p>
+</div>
+<div class="section contact">
+<form onsubmit="send(event)">
+<input id="name" required minlength="2" placeholder="Your Name">
+<input type="email" required placeholder="Your Email">
+<input id="contactMobile" type="tel" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" required placeholder="10-digit Mobile Number">
+<select>
+<option>General Question</option>
+<option>Dog Care</option>
+<option>Cat Care</option>
+<option>Product Question</option>
+</select>
+<textarea required rows="6" placeholder="Your Message"></textarea>
+<button>Send Message →</button>
+<p id="msg"></p>
+</form>
+<div class="contactbox">🐾
+<h2>PawCare Hub</h2>
+<p>Friendly information for happy pets and caring pet parents.</p>
+<p><b>Email:</b> hello@pawcarehub.com</p>
+<p><b>Hours:</b> Mon – Fri, 10 AM – 6 PM</p>
+</div>
+</div>
+</section>`,
+
+gallery:`<section class="page">
+<div class="pagehero">
+<p class="tag">PAWCARE MOMENTS</p>
+<h1>Pet <span>Gallery</span></h1>
+<p>Click a photo to view it in a larger size.</p>
+</div>
+<div class="section">
+<div class="slider" id="petSlider">
+
+<div class="slide active">
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=1200" alt="Dog">
+<div class="slide-caption">Happy Dogs</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=1200" alt="Cat">
+<div class="slide-caption">Curious Cats</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=1200" alt="Bird">
+<div class="slide-caption">Beautiful Birds</div>
+</div>
+
+<div class="slider-controls">
+<button onclick="changeSlide(-1)">← Previous</button>
+<button onclick="changeSlide(1)">Next →</button>
+</div>
+</div>
+
+<h2 class="title">Gallery Preview</h2>
+<div class="gallery">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800" alt="Dog">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=800" alt="Cat">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=800" alt="Rabbit">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=800" alt="Bird">
+</div>
+</div>
+</section>`,
+
+login:`<section class="page">
+<div class="pagehero">
+<p class="tag">MEMBER AREA</p>
+<h1>Welcome to <span>PawCare Hub</span></h1>
+<p>Login or create your PawCare account.</p>
+</div>
+<div class="section">
+<div class="form-card">
+<div class="auth-tabs">
+<button type="button" onclick="showAuth('login')">Login</button>
+<button type="button" onclick="showAuth('register')">Register</button>
+</div>
+
+<form id="loginForm" onsubmit="validateAuth(event,'login')">
+<h2>Login</h2>
+<input type="email" placeholder="Email address" required>
+<input type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+<button>Login</button>
+<p id="loginMsg" class="form-msg"></p>
+</form>
+
+<form id="registerForm" style="display:none" onsubmit="validateAuth(event,'register')">
+<h2>Create Account</h2>
+<input placeholder="Full name" minlength="2" required>
+<input type="email" placeholder="Email address" required>
+<input type="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required title="Enter a valid 10-digit Indian mobile number">
+<input id="regPass" type="password" placeholder="Password: 8+ chars, uppercase, lowercase and number" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" required>
+<input id="regConfirm" type="password" placeholder="Confirm password" required>
+<button>Create Account</button>
+<p id="registerMsg" class="form-msg"></p>
+</form>
+</div>
+</div>
+</section>`
+};
+
+let currentSlide=0;
+
+function toggleMenu(){
+document.getElementById('mainNav').classList.toggle('open');
+}
+
+function toggleTheme(){
+document.body.classList.toggle('dark');
+let d=document.body.classList.contains('dark');
+document.getElementById('themeBtn').textContent=d?'☀️':'🌙';
+try{
+localStorage.setItem('pawcareTheme',d?'dark':'light');
+}catch(e){}
+}
+
+try{
+if(localStorage.getItem('pawcareTheme')==='dark'){
+document.body.classList.add('dark');
+document.getElementById('themeBtn').textContent='☀️';
+}
+}catch(e){}
+
+function showAuth(t){
+document.getElementById('loginForm').style.display=t==='login'?'flex':'none';
+document.getElementById('registerForm').style.display=t==='register'?'flex':'none';
+}
+
+function validateAuth(e,t){
+e.preventDefault();
+
+if(t==='register' &&
+document.getElementById('regPass').value !== document.getElementById('regConfirm').value){
+document.getElementById('registerMsg').textContent='Passwords do not match.';
+return;
+}
+
+document.getElementById(t+'Msg').textContent=
+t==='login'
+?'Login form validated. Demo only; server authentication is not connected.'
+:'Registration form validated. Demo only; no account is stored.';
+
+e.target.reset();
+}
+
+function searchItems(q){
+q=q.toLowerCase().trim();
+document.querySelectorAll('#app .petcard,#app .product,#app .card').forEach(x=>{
+x.style.display=x.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+
+function changeSlide(n){
+let s=document.querySelectorAll('#petSlider .slide');
+if(!s.length)return;
+s[currentSlide].classList.remove('active');
+currentSlide=(currentSlide+n+s.length)%s.length;
+s[currentSlide].classList.add('active');
+}
+
+function openLightbox(img){
+document.getElementById('lightboxImg').src=img.src;
+document.getElementById('lightbox').classList.add('open');
+}
+
+function go(name){
+document.getElementById('app').innerHTML=pages[name];
+document.querySelector('#app .page').classList.add('active');
+document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+let a=document.getElementById('nav-'+name);
+if(a)a.classList.add('active');
+document.getElementById('mainNav').classList.remove('open');
+window.scrollTo(0,0);
+}
+
+function detail(x){
+alert(x+' — Product details can be added here.');
+}
+
+function send(e){
+e.preventDefault();
+let m=document.getElementById('contactMobile').value;
+
+if(!/^[6-9][0-9]{9}$/.test(m)){
+document.getElementById('msg').textContent='Enter a valid 10-digit mobile number.';
+return;
+}
+
+document.getElementById('msg').textContent='Thank you! Your message has been submitted successfully.';
+e.target.reset();
+}
+
+go('home');
+</script>
+</body>
+</html>
